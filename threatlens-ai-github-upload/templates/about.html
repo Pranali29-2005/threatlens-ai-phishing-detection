@@ -1,0 +1,30 @@
+{% extends "layout.html" %}
+{% block title %}About - ThreatLens AI{% endblock %}
+{% block content %}
+<header class="page-header">
+    <div>
+        <p class="eyebrow">Project documentation</p>
+        <h2>About ThreatLens AI</h2>
+    </div>
+</header>
+
+<section class="about-grid">
+    <article class="glass-card">
+        <div class="card-title"><i class="bi bi-bullseye"></i><span>Problem Statement</span></div>
+        <p>Phishing URLs are difficult to detect manually because attackers abuse lookalike domains, suspicious keywords, IP-hosted pages, and newly registered infrastructure.</p>
+    </article>
+    <article class="glass-card">
+        <div class="card-title"><i class="bi bi-check2-circle"></i><span>Objectives</span></div>
+        <p>Classify URLs, explain detection reasons, enrich scans with OSINT data, store history, and generate analyst-friendly reports.</p>
+    </article>
+    <article class="glass-card">
+        <div class="card-title"><i class="bi bi-diagram-3"></i><span>Architecture</span></div>
+        <p>Flask routes coordinate a Random Forest model, feature extraction, heuristic scoring, OSINT collection, SQLite storage, and report generation.</p>
+    </article>
+    <article class="glass-card">
+        <div class="card-title"><i class="bi bi-arrow-up-right-circle"></i><span>Future Scope</span></div>
+        <p>Integrate VirusTotal, URLScan.io, Google Safe Browsing, authentication, async scan jobs, and SHAP-based model explanations.</p>
+    </article>
+</section>
+{% endblock %}
+

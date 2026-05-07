@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}ThreatLens AI{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <a class="brand" href="{{ url_for('landing') }}">
+                <span class="brand-mark"><i class="bi bi-shield-lock"></i></span>
+                <span>ThreatLens AI</span>
+            </a>
+            <nav class="nav-menu" aria-label="Primary navigation">
+                <a href="{{ url_for('landing') }}"><i class="bi bi-house"></i><span>Landing</span></a>
+                <a href="{{ url_for('dashboard') }}"><i class="bi bi-speedometer2"></i><span>Dashboard</span></a>
+                <a href="{{ url_for('reports') }}"><i class="bi bi-file-earmark-bar-graph"></i><span>Reports</span></a>
+                <a href="{{ url_for('about') }}"><i class="bi bi-diagram-3"></i><span>About</span></a>
+            </nav>
+            <div class="sidebar-status">
+                <span class="pulse-dot"></span>
+                ML engine online
+            </div>
+        </aside>
+
+        <main class="main-panel">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+    <div id="loadingOverlay" class="loading-overlay" aria-hidden="true">
+        <div class="scanner-loader">
+            <span></span>
+            <p>Analyzing URL intelligence...</p>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
+

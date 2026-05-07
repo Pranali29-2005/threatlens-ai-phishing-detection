@@ -1,0 +1,56 @@
+{% extends "layout.html" %}
+{% block title %}Scan Result - ThreatLens AI{% endblock %}
+{% block content %}
+<header class="page-header">
+    <div>
+        <p class="eyebrow">Scan result</p>
+        <h2>{{ scan.result }} classification</h2>
+    </div>
+    <div class="hero-actions">
+        <a class="btn ghost" href="{{ url_for('download_report', scan_id=scan.id, file_type='json') }}"><i class="bi bi-braces"></i> JSON</a>
+        <a class="btn primary" href="{{ url_for('download_report', scan_id=scan.id, file_type='pdf') }}"><i class="bi bi-filetype-pdf"></i> PDF</a>
+    </div>
+</header>
+
+<section class="result-grid">
+    <div class="glass-card risk-card">
+        <span class="badge {{ scan.result|lower }}">{{ scan.result }}</span>
+        <div class="risk-ring" style="--risk: {{ scan.risk_score }};">
+            <div><strong>{{ scan.risk_score }}%</strong><span>Risk score</span></div>
+        </div>
+        <p class="url-target">{{ scan.url }}</p>
+        <p class="form-hint">Confidence: {{ scan.confidence }}% | {{ scan.created_at }}</p>
+    </div>
+
+    <div class="glass-card">
+        <div class="card-title"><i class="bi bi-lightbulb"></i><span>Explainable AI Reasons</span></div>
+        <ul class="reason-list">
+            {% for reason in scan.reasons %}
+            <li>{{ reason }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>
+
+<section class="dashboard-grid">
+    <div class="glass-card">
+        <div class="card-title"><i class="bi bi-globe2"></i><span>OSINT Information</span></div>
+        <dl class="info-grid">
+            {% for key, value in scan.osint.items() %}
+            <dt>{{ key.replace('_', ' ').title() }}</dt>
+            <dd>{{ value }}</dd>
+            {% endfor %}
+        </dl>
+    </div>
+    <div class="glass-card">
+        <div class="card-title"><i class="bi bi-sliders"></i><span>Extracted URL Features</span></div>
+        <dl class="info-grid">
+            {% for key, value in scan.features.items() %}
+            <dt>{{ key.replace('_', ' ').title() }}</dt>
+            <dd>{{ value }}</dd>
+            {% endfor %}
+        </dl>
+    </div>
+</section>
+{% endblock %}
+

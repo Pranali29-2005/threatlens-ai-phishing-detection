@@ -1,0 +1,46 @@
+{% extends "layout.html" %}
+{% block title %}Reports - ThreatLens AI{% endblock %}
+{% block content %}
+<header class="page-header">
+    <div>
+        <p class="eyebrow">Evidence archive</p>
+        <h2>Reports</h2>
+    </div>
+    <a class="btn primary" href="{{ url_for('dashboard') }}"><i class="bi bi-plus-circle"></i> New scan</a>
+</header>
+
+<section class="glass-card table-card">
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>URL</th>
+                    <th>Result</th>
+                    <th>Risk</th>
+                    <th>Confidence</th>
+                    <th>Timestamp</th>
+                    <th>Exports</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for scan in scans %}
+                <tr>
+                    <td class="url-cell">{{ scan.url }}</td>
+                    <td><span class="badge {{ scan.result|lower }}">{{ scan.result }}</span></td>
+                    <td>{{ scan.risk_score }}%</td>
+                    <td>{{ scan.confidence }}%</td>
+                    <td>{{ scan.created_at }}</td>
+                    <td class="report-actions">
+                        <a href="{{ url_for('download_report', scan_id=scan.id, file_type='pdf') }}">PDF</a>
+                        <a href="{{ url_for('download_report', scan_id=scan.id, file_type='json') }}">JSON</a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="6" class="empty-state">No reports generated yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}
+

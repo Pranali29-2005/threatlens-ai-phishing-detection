@@ -1,0 +1,74 @@
+{% extends "layout.html" %}
+{% block title %}Dashboard - ThreatLens AI{% endblock %}
+{% block content %}
+<header class="page-header">
+    <div>
+        <p class="eyebrow">Detection dashboard</p>
+        <h2>URL Scanner</h2>
+    </div>
+    <a class="btn ghost" href="{{ url_for('reports') }}"><i class="bi bi-clock-history"></i> Scan history</a>
+</header>
+
+<section class="dashboard-grid">
+    <form class="scanner-card glass-card scan-form" action="{{ url_for('scan') }}" method="post">
+        <label for="url">Enter URL for threat analysis</label>
+        <div class="scan-input-row">
+            <i class="bi bi-link-45deg"></i>
+            <input id="url" name="url" type="url" placeholder="https://example.com/login" required>
+            <button class="btn primary" type="submit"><i class="bi bi-radar"></i> Scan</button>
+        </div>
+        <p class="form-hint">The engine checks lexical features, ML probability, WHOIS, IP data, and SSL status.</p>
+    </form>
+
+    <div class="glass-card model-card">
+        <div class="card-title">
+            <i class="bi bi-cpu"></i>
+            <span>ML Model Metrics</span>
+        </div>
+        <div class="mini-metrics">
+            <div><strong>{{ "%.1f"|format((metrics.accuracy or 0) * 100) }}%</strong><span>Accuracy</span></div>
+            <div><strong>{{ "%.1f"|format((metrics.precision or 0) * 100) }}%</strong><span>Precision</span></div>
+            <div><strong>{{ "%.1f"|format((metrics.recall or 0) * 100) }}%</strong><span>Recall</span></div>
+        </div>
+        <div class="confusion-matrix">
+            {% set cm = metrics.confusion_matrix or [[0, 0], [0, 0]] %}
+            <span>{{ cm[0][0] }}</span><span>{{ cm[0][1] }}</span>
+            <span>{{ cm[1][0] }}</span><span>{{ cm[1][1] }}</span>
+        </div>
+    </div>
+</section>
+
+<section class="glass-card table-card">
+    <div class="card-title">
+        <i class="bi bi-activity"></i>
+        <span>Recent Scans</span>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>URL</th>
+                    <th>Result</th>
+                    <th>Risk</th>
+                    <th>Timestamp</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for scan in scans %}
+                <tr>
+                    <td class="url-cell">{{ scan.url }}</td>
+                    <td><span class="badge {{ scan.result|lower }}">{{ scan.result }}</span></td>
+                    <td>{{ scan.risk_score }}%</td>
+                    <td>{{ scan.created_at }}</td>
+                    <td><a href="{{ url_for('scan_result', scan_id=scan.id) }}">Open</a></td>
+                </tr>
+                {% else %}
+                <tr><td colspan="5" class="empty-state">No scans yet. Submit a URL to begin.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}
+

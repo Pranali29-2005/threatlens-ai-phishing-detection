@@ -1,0 +1,44 @@
+{% extends "layout.html" %}
+{% block title %}ThreatLens AI - Phishing Detection{% endblock %}
+{% block content %}
+<section class="hero-grid">
+    <div class="hero-copy">
+        <p class="eyebrow">AI-powered threat intelligence</p>
+        <h1>ThreatLens AI</h1>
+        <p class="hero-text">
+            Detect phishing URLs using Random Forest machine learning, cybersecurity heuristics,
+            OSINT enrichment, and explainable risk scoring.
+        </p>
+        <div class="hero-actions">
+            <a class="btn primary" href="{{ url_for('dashboard') }}"><i class="bi bi-search"></i> Start scanning</a>
+            <a class="btn ghost" href="{{ url_for('about') }}"><i class="bi bi-info-circle"></i> View architecture</a>
+        </div>
+    </div>
+    <div class="threat-console glass-card">
+        <div class="console-top">
+            <span></span><span></span><span></span>
+            <strong>live-analysis.log</strong>
+        </div>
+        <div class="console-lines">
+            <p><span>[feature]</span> Extracted URL entropy, dots, subdomains</p>
+            <p><span>[osint]</span> WHOIS and SSL certificate inspected</p>
+            <p><span>[model]</span> Random Forest probability calculated</p>
+            <p><span>[risk]</span> Final score blended with explainable signals</p>
+        </div>
+        <div class="score-orbit">
+            <div>
+                <strong>92%</strong>
+                <small>phishing risk</small>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="metric-strip">
+    <div><strong>10+</strong><span>URL features</span></div>
+    <div><strong>RF</strong><span>ML classifier</span></div>
+    <div><strong>OSINT</strong><span>WHOIS, DNS, SSL</span></div>
+    <div><strong>PDF</strong><span>Downloadable reports</span></div>
+</section>
+{% endblock %}
+
